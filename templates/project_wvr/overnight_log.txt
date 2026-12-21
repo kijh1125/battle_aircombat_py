@@ -1,0 +1,1317 @@
+[2026-11-22 03:48:44] ============================================================
+[2026-11-22 03:48:44] START OVERNIGHT OPTIMAL EVOLUTION (rounds=16, steps=125,000)
+[2026-11-22 03:48:44] ============================================================
+[2026-11-22 03:48:44] --- Measuring Current Champion (v1) ---
+[2026-11-22 03:48:44] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace --blue ace
+  red   my_ace                       Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             8          0          2          0
+  swapped                   6          2          2          0
+  total                    14          2          4          0
+
+  my_ace 14 - 2 ace   (20 engagements)
+[2026-11-22 03:49:26] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace --blue players/policy_02_share
+  red   my_ace                       Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             4          1          5          0
+  swapped                   4          1          5          0
+  total                     8          2         10          0
+
+  my_ace 8 - 2 policy_02_share   (20 engagements)
+[2026-11-22 03:50:04] CHAMPION BASELINE (v1): vs_ace=14-2(m:4) | vs_p02=8-2(m:10)
+[2026-11-22 03:50:04] --- Gatekeeper Evaluation for candidate -> v2 ---
+[2026-11-22 03:50:04] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             7          2          1          0
+  swapped                   1          7          2          0
+  total                     8          9          3          0
+
+  my_ace_cand 8 - 9 my_ace   (20 engagements)
+[2026-11-22 03:50:52] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             9          0          1          0
+  swapped                   8          2          0          0
+  total                    17          2          1          0
+
+  my_ace_cand 17 - 2 ace   (20 engagements)
+[2026-11-22 03:51:24] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             1          0          9          0
+  swapped                   4          2          4          0
+  total                     5          2         13          0
+
+  my_ace_cand 5 - 2 policy_02_share   (20 engagements)
+[2026-11-22 03:51:53] GATEKEEPER: vs_champ=8-9(m:3) | vs_ace=17-2(m:1) | vs_p02=5-2(m:13)
+[2026-11-22 03:51:53] --- REJECTED: Champion kept intact ---
+[2026-11-22 03:51:53] === ROUND 1/16 [OFFICIAL+SELFPLAY] | champ=v1 | lr=5e-05 | seed=101 ===
+[2026-11-22 03:51:53] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --no-default-pool --opponents ace lead players/policy_01_share players/policy_02_share players/my_ace_v1 --steps 125000 --lr 5e-05 --val-every 25000 --val-per-opp 4 --seed 101 --tag _auto_r01 --expand-rand
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, policy_01_share, policy_02_share, my_ace_v1] ===
+=== seed 101 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps | 13/20 ( 65.0%) | ace:2/4 lead:3/4 policy_01_share:4/4 policy_02_share:4/4 my_ace_v1:0/4 | 2.2m *BEST*
+     50,000 steps | 11/20 ( 55.0%) | ace:3/4 lead:2/4 policy_01_share:4/4 policy_02_share:1/4 my_ace_v1:1/4 | 4.4m
+     75,000 steps |  9/20 ( 45.0%) | ace:4/4 lead:1/4 policy_01_share:4/4 policy_02_share:0/4 my_ace_v1:0/4 | 6.5m
+    100,000 steps | 15/20 ( 75.0%) | ace:4/4 lead:4/4 policy_01_share:4/4 policy_02_share:0/4 my_ace_v1:3/4 | 8.7m *BEST*
+    125,000 steps | 15/20 ( 75.0%) | ace:4/4 lead:3/4 policy_01_share:4/4 policy_02_share:2/4 my_ace_v1:2/4 | 10.9m *BEST*
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s101_auto_r01\policy_net.zip (overall 75.0%, min 50.0%)
+[2026-11-22 04:02:50] --- Gatekeeper Evaluation for candidate -> v2 ---
+[2026-11-22 04:02:50] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             4          0          6          0
+  swapped                   4          2          4          0
+  total                     8          2         10          0
+
+  my_ace_cand 8 - 2 my_ace   (20 engagements)
+[2026-11-22 04:03:28] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             8          2          0          0
+  swapped                   6          3          1          0
+  total                    14          5          1          0
+
+  my_ace_cand 14 - 5 ace   (20 engagements)
+[2026-11-22 04:04:07] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             0          2          8          0
+  swapped                   1          4          5          0
+  total                     1          6         13          0
+
+  my_ace_cand 1 - 6 policy_02_share   (20 engagements)
+[2026-11-22 04:04:39] GATEKEEPER: vs_champ=8-2(m:10) | vs_ace=14-5(m:1) | vs_p02=1-6(m:13)
+[2026-11-22 04:04:39] --- REJECTED: Champion kept intact ---
+[2026-11-22 04:04:39] === ROUND 2/16 [BOSS+SELFPLAY] | champ=v1 | lr=5e-05 | seed=102 ===
+[2026-11-22 04:04:39] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --steps 125000 --lr 5e-05 --val-every 25000 --val-per-opp 4 --seed 102 --tag _auto_r02 --expand-rand --opponents players/policy_02_share players/my_ace_v1
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, boss_hunter, boss_rate, boss_jinker, policy_02_share, my_ace_v1] ===
+=== seed 102 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps |  8/28 ( 28.6%) | ace:0/4 lead:1/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:2/4 policy_02_share:1/4 my_ace_v1:0/4 | 2.6m *BEST*
+     50,000 steps | 17/28 ( 60.7%) | ace:4/4 lead:2/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:3/4 policy_02_share:2/4 my_ace_v1:3/4 | 5.0m *BEST*
+     75,000 steps | 14/28 ( 50.0%) | ace:4/4 lead:2/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:1/4 my_ace_v1:0/4 | 7.5m
+    100,000 steps | 13/28 ( 46.4%) | ace:2/4 lead:4/4 boss_hunter:0/4 boss_rate:2/4 boss_jinker:4/4 policy_02_share:1/4 my_ace_v1:0/4 | 10.1m
+    125,000 steps | 15/28 ( 53.6%) | ace:3/4 lead:3/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:1/4 | 12.8m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s102_auto_r02\policy_net.zip (overall 60.7%, min 0.0%)
+[2026-11-22 04:17:30] --- Gatekeeper Evaluation for candidate -> v2 ---
+[2026-11-22 04:17:30] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             4          2          4          0
+  swapped                   2          2          6          0
+  total                     6          4         10          0
+
+  my_ace_cand 6 - 4 my_ace   (20 engagements)
+[2026-11-22 04:18:14] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured            10          0          0          0
+  swapped                  10          0          0          0
+  total                    20          0          0          0
+
+  my_ace_cand 20 - 0 ace   (20 engagements)
+[2026-11-22 04:18:56] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             3          1          6          0
+  swapped                   5          1          4          0
+  total                     8          2         10          0
+
+  my_ace_cand 8 - 2 policy_02_share   (20 engagements)
+[2026-11-22 04:19:29] GATEKEEPER: vs_champ=6-4(m:10) | vs_ace=20-0(m:0) | vs_p02=8-2(m:10)
+[2026-11-22 04:19:29] *** PROMOTED -> players/my_ace_v2 & updated players/my_ace/policy_net.zip ***
+[2026-11-22 04:19:29] === ROUND 3/16 [OFFICIAL+SELFPLAY] | champ=v2 | lr=4e-05 | seed=103 ===
+[2026-11-22 04:19:29] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --no-default-pool --opponents ace lead players/policy_01_share players/policy_02_share players/my_ace_v1 players/my_ace_v2 --steps 125000 --lr 4e-05 --val-every 25000 --val-per-opp 4 --seed 103 --tag _auto_r03 --expand-rand
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, policy_01_share, policy_02_share, my_ace_v1, my_ace_v2] ===
+=== seed 103 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps | 13/24 ( 54.2%) | ace:4/4 lead:3/4 policy_01_share:3/4 policy_02_share:1/4 my_ace_v1:2/4 my_ace_v2:0/4 | 2.6m *BEST*
+     50,000 steps | 11/24 ( 45.8%) | ace:4/4 lead:1/4 policy_01_share:4/4 policy_02_share:0/4 my_ace_v1:2/4 my_ace_v2:0/4 | 5.0m
+     75,000 steps | 16/24 ( 66.7%) | ace:4/4 lead:3/4 policy_01_share:4/4 policy_02_share:2/4 my_ace_v1:3/4 my_ace_v2:0/4 | 7.5m *BEST*
+    100,000 steps | 11/24 ( 45.8%) | ace:4/4 lead:1/4 policy_01_share:3/4 policy_02_share:1/4 my_ace_v1:2/4 my_ace_v2:0/4 | 10.0m
+    125,000 steps | 16/24 ( 66.7%) | ace:4/4 lead:2/4 policy_01_share:3/4 policy_02_share:2/4 my_ace_v1:2/4 my_ace_v2:3/4 | 12.6m *BEST*
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s103_auto_r03\policy_net.zip (overall 66.7%, min 50.0%)
+[2026-11-22 04:32:10] --- Gatekeeper Evaluation for candidate -> v3 ---
+[2026-11-22 04:32:10] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             5          0          5          0
+  swapped                   1          1          8          0
+  total                     6          1         13          0
+
+  my_ace_cand 6 - 1 my_ace   (20 engagements)
+[2026-11-22 04:32:52] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured            10          0          0          0
+  swapped                   8          0          2          0
+  total                    18          0          2          0
+
+  my_ace_cand 18 - 0 ace   (20 engagements)
+[2026-11-22 04:33:35] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             1          1          8          0
+  swapped                   3          0          7          0
+  total                     4          1         15          0
+
+  my_ace_cand 4 - 1 policy_02_share   (20 engagements)
+[2026-11-22 04:34:06] GATEKEEPER: vs_champ=6-1(m:13) | vs_ace=18-0(m:2) | vs_p02=4-1(m:15)
+[2026-11-22 04:34:06] *** PROMOTED -> players/my_ace_v3 & updated players/my_ace/policy_net.zip ***
+[2026-11-22 04:34:06] === ROUND 4/16 [BOSS+SELFPLAY] | champ=v3 | lr=4e-05 | seed=104 ===
+[2026-11-22 04:34:06] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --steps 125000 --lr 4e-05 --val-every 25000 --val-per-opp 4 --seed 104 --tag _auto_r04 --expand-rand --opponents players/policy_02_share players/my_ace_v1 players/my_ace_v3
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, boss_hunter, boss_rate, boss_jinker, policy_02_share, my_ace_v1, my_ace_v3] ===
+=== seed 104 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps | 16/32 ( 50.0%) | ace:3/4 lead:3/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:2/4 my_ace_v3:0/4 | 2.7m *BEST*
+     50,000 steps | 18/32 ( 56.2%) | ace:3/4 lead:4/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:3/4 policy_02_share:2/4 my_ace_v1:2/4 my_ace_v3:0/4 | 5.5m *BEST*
+     75,000 steps | 17/32 ( 53.1%) | ace:3/4 lead:3/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:2/4 my_ace_v1:1/4 my_ace_v3:1/4 | 8.4m
+    100,000 steps | 16/32 ( 50.0%) | ace:4/4 lead:2/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:1/4 my_ace_v1:1/4 my_ace_v3:0/4 | 11.1m
+    125,000 steps | 14/32 ( 43.8%) | ace:2/4 lead:4/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v3:0/4 | 13.9m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s104_auto_r04\policy_net.zip (overall 56.2%, min 0.0%)
+[2026-11-22 04:48:05] --- Gatekeeper Evaluation for candidate -> v4 ---
+[2026-11-22 04:48:05] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             0          1          9          0
+  swapped                   1          2          7          0
+  total                     1          3         16          0
+
+  my_ace_cand 1 - 3 my_ace   (20 engagements)
+[2026-11-22 04:48:38] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             4          4          2          0
+  swapped                   5          1          4          0
+  total                     9          5          6          0
+
+  my_ace_cand 9 - 5 ace   (20 engagements)
+[2026-11-22 04:49:20] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             0          2          8          0
+  swapped                   0          3          7          0
+  total                     0          5         15          0
+
+  my_ace_cand 0 - 5 policy_02_share   (20 engagements)
+[2026-11-22 04:49:55] GATEKEEPER: vs_champ=1-3(m:16) | vs_ace=9-5(m:6) | vs_p02=0-5(m:15)
+[2026-11-22 04:49:55] --- REJECTED: Champion kept intact ---
+[2026-11-22 04:49:55] === ROUND 5/16 [OFFICIAL+SELFPLAY] | champ=v3 | lr=3.5e-05 | seed=105 ===
+[2026-11-22 04:49:55] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --no-default-pool --opponents ace lead players/policy_01_share players/policy_02_share players/my_ace_v1 players/my_ace_v2 players/my_ace_v3 --steps 125000 --lr 3.5e-05 --val-every 25000 --val-per-opp 4 --seed 105 --tag _auto_r05 --expand-rand
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, policy_01_share, policy_02_share, my_ace_v1, my_ace_v2, my_ace_v3] ===
+=== seed 105 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps | 13/28 ( 46.4%) | ace:4/4 lead:2/4 policy_01_share:1/4 policy_02_share:3/4 my_ace_v1:2/4 my_ace_v2:1/4 my_ace_v3:0/4 | 2.8m *BEST*
+     50,000 steps | 10/28 ( 35.7%) | ace:4/4 lead:3/4 policy_01_share:1/4 policy_02_share:0/4 my_ace_v1:2/4 my_ace_v2:0/4 my_ace_v3:0/4 | 5.5m
+     75,000 steps |  8/28 ( 28.6%) | ace:2/4 lead:1/4 policy_01_share:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v2:1/4 my_ace_v3:0/4 | 8.3m
+    100,000 steps | 14/28 ( 50.0%) | ace:1/4 lead:3/4 policy_01_share:4/4 policy_02_share:3/4 my_ace_v1:0/4 my_ace_v2:1/4 my_ace_v3:2/4 | 11.1m *BEST*
+    125,000 steps | 12/28 ( 42.9%) | ace:2/4 lead:2/4 policy_01_share:3/4 policy_02_share:1/4 my_ace_v1:1/4 my_ace_v2:2/4 my_ace_v3:1/4 | 13.8m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s105_auto_r05\policy_net.zip (overall 50.0%, min 0.0%)
+[2026-11-22 05:03:47] --- Gatekeeper Evaluation for candidate -> v4 ---
+[2026-11-22 05:03:47] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             0          1          9          0
+  swapped                   1          0          9          0
+  total                     1          1         18          0
+
+  my_ace_cand 1 - 1 my_ace   (20 engagements)
+[2026-11-22 05:04:26] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             4          5          1          0
+  swapped                   5          2          3          0
+  total                     9          7          4          0
+
+  my_ace_cand 9 - 7 ace   (20 engagements)
+[2026-11-22 05:05:05] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             2          4          4          0
+  swapped                   3          2          5          0
+  total                     5          6          9          0
+
+  my_ace_cand 5 - 6 policy_02_share   (20 engagements)
+[2026-11-22 05:05:41] GATEKEEPER: vs_champ=1-1(m:18) | vs_ace=9-7(m:4) | vs_p02=5-6(m:9)
+[2026-11-22 05:05:41] --- REJECTED: Champion kept intact ---
+[2026-11-22 05:05:41] === ROUND 6/16 [BOSS+SELFPLAY] | champ=v3 | lr=3.5e-05 | seed=106 ===
+[2026-11-22 05:05:41] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --steps 125000 --lr 3.5e-05 --val-every 25000 --val-per-opp 4 --seed 106 --tag _auto_r06 --expand-rand --opponents players/policy_02_share players/my_ace_v1 players/my_ace_v3
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, boss_hunter, boss_rate, boss_jinker, policy_02_share, my_ace_v1, my_ace_v3] ===
+=== seed 106 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps | 16/32 ( 50.0%) | ace:4/4 lead:3/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:1/4 my_ace_v3:0/4 | 2.6m *BEST*
+     50,000 steps | 18/32 ( 56.2%) | ace:4/4 lead:3/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:2/4 my_ace_v3:1/4 | 5.3m *BEST*
+     75,000 steps | 14/32 ( 43.8%) | ace:4/4 lead:2/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v3:1/4 | 8.0m
+    100,000 steps | 18/32 ( 56.2%) | ace:4/4 lead:2/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:2/4 my_ace_v1:3/4 my_ace_v3:0/4 | 10.6m *BEST*
+    125,000 steps | 15/32 ( 46.9%) | ace:2/4 lead:3/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:3/4 my_ace_v1:0/4 my_ace_v3:0/4 | 13.2m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s106_auto_r06\policy_net.zip (overall 56.2%, min 0.0%)
+[2026-11-22 05:18:58] --- Gatekeeper Evaluation for candidate -> v4 ---
+[2026-11-22 05:18:58] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             0          0         10          0
+  swapped                   0          0         10          0
+  total                     0          0         20          0
+
+  my_ace_cand 0 - 0 my_ace   (20 engagements)
+[2026-11-22 05:19:44] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured            10          0          0          0
+  swapped                  10          0          0          0
+  total                    20          0          0          0
+
+  my_ace_cand 20 - 0 ace   (20 engagements)
+[2026-11-22 05:20:14] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             6          1          3          0
+  swapped                   3          0          7          0
+  total                     9          1         10          0
+
+  my_ace_cand 9 - 1 policy_02_share   (20 engagements)
+[2026-11-22 05:20:44] GATEKEEPER: vs_champ=0-0(m:20) | vs_ace=20-0(m:0) | vs_p02=9-1(m:10)
+[2026-11-22 05:20:44] *** PROMOTED -> players/my_ace_v4 & updated players/my_ace/policy_net.zip ***
+[2026-11-22 05:20:44] === ROUND 7/16 [OFFICIAL+SELFPLAY] | champ=v4 | lr=3e-05 | seed=107 ===
+[2026-11-22 05:20:44] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --no-default-pool --opponents ace lead players/policy_01_share players/policy_02_share players/my_ace_v1 players/my_ace_v3 players/my_ace_v4 --steps 125000 --lr 3e-05 --val-every 25000 --val-per-opp 4 --seed 107 --tag _auto_r07 --expand-rand
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, policy_01_share, policy_02_share, my_ace_v1, my_ace_v3, my_ace_v4] ===
+=== seed 107 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps | 11/28 ( 39.3%) | ace:1/4 lead:4/4 policy_01_share:4/4 policy_02_share:1/4 my_ace_v1:1/4 my_ace_v3:0/4 my_ace_v4:0/4 | 2.8m *BEST*
+     50,000 steps | 15/28 ( 53.6%) | ace:2/4 lead:2/4 policy_01_share:3/4 policy_02_share:3/4 my_ace_v1:2/4 my_ace_v3:2/4 my_ace_v4:1/4 | 5.7m *BEST*
+     75,000 steps | 12/28 ( 42.9%) | ace:2/4 lead:2/4 policy_01_share:3/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v3:4/4 my_ace_v4:0/4 | 8.4m
+    100,000 steps | 19/28 ( 67.9%) | ace:3/4 lead:3/4 policy_01_share:4/4 policy_02_share:3/4 my_ace_v1:2/4 my_ace_v3:4/4 my_ace_v4:0/4 | 11.2m *BEST*
+    125,000 steps | 12/28 ( 42.9%) | ace:3/4 lead:2/4 policy_01_share:4/4 policy_02_share:1/4 my_ace_v1:2/4 my_ace_v3:0/4 my_ace_v4:0/4 | 13.9m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s107_auto_r07\policy_net.zip (overall 67.9%, min 0.0%)
+[2026-11-22 05:34:39] --- Gatekeeper Evaluation for candidate -> v5 ---
+[2026-11-22 05:34:39] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             5          0          5          0
+  swapped                   2          0          8          0
+  total                     7          0         13          0
+
+  my_ace_cand 7 - 0 my_ace   (20 engagements)
+[2026-11-22 05:35:16] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             7          1          2          0
+  swapped                   9          0          1          0
+  total                    16          1          3          0
+
+  my_ace_cand 16 - 1 ace   (20 engagements)
+[2026-11-22 05:35:49] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             2          1          7          0
+  swapped                   1          2          7          0
+  total                     3          3         14          0
+
+  my_ace_cand 3 - 3 policy_02_share   (20 engagements)
+[2026-11-22 05:36:23] GATEKEEPER: vs_champ=7-0(m:13) | vs_ace=16-1(m:3) | vs_p02=3-3(m:14)
+[2026-11-22 05:36:23] --- REJECTED: Champion kept intact ---
+[2026-11-22 05:36:23] === ROUND 8/16 [BOSS+SELFPLAY] | champ=v4 | lr=3e-05 | seed=108 ===
+[2026-11-22 05:36:23] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --steps 125000 --lr 3e-05 --val-every 25000 --val-per-opp 4 --seed 108 --tag _auto_r08 --expand-rand --opponents players/policy_02_share players/my_ace_v1 players/my_ace_v4
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, boss_hunter, boss_rate, boss_jinker, policy_02_share, my_ace_v1, my_ace_v4] ===
+=== seed 108 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps | 10/32 ( 31.2%) | ace:4/4 lead:1/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:1/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v4:0/4 | 2.7m *BEST*
+     50,000 steps | 14/32 ( 43.8%) | ace:4/4 lead:2/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v4:1/4 | 5.4m *BEST*
+     75,000 steps | 13/32 ( 40.6%) | ace:4/4 lead:0/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v4:1/4 | 8.0m
+    100,000 steps | 15/32 ( 46.9%) | ace:4/4 lead:1/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v4:2/4 | 10.8m *BEST*
+    125,000 steps | 14/32 ( 43.8%) | ace:4/4 lead:2/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:3/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v4:0/4 | 13.5m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s108_auto_r08\policy_net.zip (overall 46.9%, min 0.0%)
+[2026-11-22 05:49:54] --- Gatekeeper Evaluation for candidate -> v5 ---
+[2026-11-22 05:49:54] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             2          1          7          0
+  swapped                   2          5          3          0
+  total                     4          6         10          0
+
+  my_ace_cand 4 - 6 my_ace   (20 engagements)
+[2026-11-22 05:50:37] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             9          0          1          0
+  swapped                  10          0          0          0
+  total                    19          0          1          0
+
+  my_ace_cand 19 - 0 ace   (20 engagements)
+[2026-11-22 05:51:17] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             2          5          2          1
+  swapped                   2          8          0          0
+  total                     4         13          2          1
+
+  my_ace_cand 4 - 13 policy_02_share   (20 engagements)
+[2026-11-22 05:51:49] GATEKEEPER: vs_champ=4-6(m:10) | vs_ace=19-0(m:1) | vs_p02=4-13(m:2)
+[2026-11-22 05:51:49] --- REJECTED: Champion kept intact ---
+[2026-11-22 05:51:49] === ROUND 9/16 [OFFICIAL+SELFPLAY] | champ=v4 | lr=2.5e-05 | seed=109 ===
+[2026-11-22 05:51:49] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --no-default-pool --opponents ace lead players/policy_01_share players/policy_02_share players/my_ace_v1 players/my_ace_v3 players/my_ace_v4 --steps 125000 --lr 2.5e-05 --val-every 25000 --val-per-opp 4 --seed 109 --tag _auto_r09 --expand-rand
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, policy_01_share, policy_02_share, my_ace_v1, my_ace_v3, my_ace_v4] ===
+=== seed 109 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps | 11/28 ( 39.3%) | ace:4/4 lead:2/4 policy_01_share:3/4 policy_02_share:2/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:0/4 | 2.6m *BEST*
+     50,000 steps | 13/28 ( 46.4%) | ace:4/4 lead:0/4 policy_01_share:4/4 policy_02_share:1/4 my_ace_v1:1/4 my_ace_v3:3/4 my_ace_v4:0/4 | 5.2m *BEST*
+     75,000 steps | 11/28 ( 39.3%) | ace:4/4 lead:3/4 policy_01_share:3/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:0/4 | 8.0m
+    100,000 steps |  8/28 ( 28.6%) | ace:3/4 lead:2/4 policy_01_share:2/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:1/4 | 10.8m
+    125,000 steps | 10/28 ( 35.7%) | ace:2/4 lead:2/4 policy_01_share:4/4 policy_02_share:1/4 my_ace_v1:1/4 my_ace_v3:0/4 my_ace_v4:0/4 | 13.5m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s109_auto_r09\policy_net.zip (overall 46.4%, min 0.0%)
+[2026-11-22 06:05:22] --- Gatekeeper Evaluation for candidate -> v5 ---
+[2026-11-22 06:05:22] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             2          7          1          0
+  swapped                   1          8          1          0
+  total                     3         15          2          0
+
+  my_ace_cand 3 - 15 my_ace   (20 engagements)
+[2026-11-22 06:06:02] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured            10          0          0          0
+  swapped                   9          1          0          0
+  total                    19          1          0          0
+
+  my_ace_cand 19 - 1 ace   (20 engagements)
+[2026-11-22 06:06:38] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             0          2          8          0
+  swapped                   1          6          3          0
+  total                     1          8         11          0
+
+  my_ace_cand 1 - 8 policy_02_share   (20 engagements)
+[2026-11-22 06:07:17] GATEKEEPER: vs_champ=3-15(m:2) | vs_ace=19-1(m:0) | vs_p02=1-8(m:11)
+[2026-11-22 06:07:17] --- REJECTED: Champion kept intact ---
+[2026-11-22 06:07:17] === ROUND 10/16 [BOSS+SELFPLAY] | champ=v4 | lr=2.5e-05 | seed=110 ===
+[2026-11-22 06:07:17] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --steps 125000 --lr 2.5e-05 --val-every 25000 --val-per-opp 4 --seed 110 --tag _auto_r10 --expand-rand --opponents players/policy_02_share players/my_ace_v1 players/my_ace_v4
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, boss_hunter, boss_rate, boss_jinker, policy_02_share, my_ace_v1, my_ace_v4] ===
+=== seed 110 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps | 12/32 ( 37.5%) | ace:3/4 lead:1/4 boss_hunter:0/4 boss_rate:1/4 boss_jinker:4/4 policy_02_share:1/4 my_ace_v1:1/4 my_ace_v4:1/4 | 2.8m *BEST*
+     50,000 steps | 10/32 ( 31.2%) | ace:4/4 lead:1/4 boss_hunter:0/4 boss_rate:1/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v4:0/4 | 5.5m
+     75,000 steps | 13/32 ( 40.6%) | ace:3/4 lead:3/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v4:0/4 | 8.2m *BEST*
+    100,000 steps | 18/32 ( 56.2%) | ace:3/4 lead:2/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:2/4 my_ace_v1:3/4 my_ace_v4:0/4 | 11.0m *BEST*
+    125,000 steps | 18/32 ( 56.2%) | ace:4/4 lead:1/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:4/4 my_ace_v1:2/4 my_ace_v4:0/4 | 13.8m *BEST*
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s110_auto_r10\policy_net.zip (overall 56.2%, min 0.0%)
+[2026-11-22 06:21:10] --- Gatekeeper Evaluation for candidate -> v5 ---
+[2026-11-22 06:21:10] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             2          5          3          0
+  swapped                   1          3          6          0
+  total                     3          8          9          0
+
+  my_ace_cand 3 - 8 my_ace   (20 engagements)
+[2026-11-22 06:21:51] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             9          1          0          0
+  swapped                   9          0          1          0
+  total                    18          1          1          0
+
+  my_ace_cand 18 - 1 ace   (20 engagements)
+[2026-11-22 06:22:27] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             9          0          1          0
+  swapped                   6          2          2          0
+  total                    15          2          3          0
+
+  my_ace_cand 15 - 2 policy_02_share   (20 engagements)
+[2026-11-22 06:23:08] GATEKEEPER: vs_champ=3-8(m:9) | vs_ace=18-1(m:1) | vs_p02=15-2(m:3)
+[2026-11-22 06:23:08] --- REJECTED: Champion kept intact ---
+[2026-11-22 06:23:08] === ROUND 11/16 [OFFICIAL+SELFPLAY] | champ=v4 | lr=2e-05 | seed=111 ===
+[2026-11-22 06:23:08] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --no-default-pool --opponents ace lead players/policy_01_share players/policy_02_share players/my_ace_v1 players/my_ace_v3 players/my_ace_v4 --steps 125000 --lr 2e-05 --val-every 25000 --val-per-opp 4 --seed 111 --tag _auto_r11 --expand-rand
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, policy_01_share, policy_02_share, my_ace_v1, my_ace_v3, my_ace_v4] ===
+=== seed 111 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps |  9/28 ( 32.1%) | ace:1/4 lead:1/4 policy_01_share:3/4 policy_02_share:3/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:1/4 | 2.6m *BEST*
+     50,000 steps | 12/28 ( 42.9%) | ace:4/4 lead:2/4 policy_01_share:4/4 policy_02_share:2/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:0/4 | 5.3m *BEST*
+     75,000 steps | 15/28 ( 53.6%) | ace:4/4 lead:4/4 policy_01_share:3/4 policy_02_share:2/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:2/4 | 7.9m *BEST*
+    100,000 steps | 10/28 ( 35.7%) | ace:4/4 lead:2/4 policy_01_share:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:0/4 | 10.5m
+    125,000 steps | 11/28 ( 39.3%) | ace:4/4 lead:3/4 policy_01_share:1/4 policy_02_share:3/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:0/4 | 13.2m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s111_auto_r11\policy_net.zip (overall 53.6%, min 0.0%)
+[2026-11-22 06:36:24] --- Gatekeeper Evaluation for candidate -> v5 ---
+[2026-11-22 06:36:24] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             1          0          9          0
+  swapped                   3          0          7          0
+  total                     4          0         16          0
+
+  my_ace_cand 4 - 0 my_ace   (20 engagements)
+[2026-11-22 06:36:53] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             8          1          1          0
+  swapped                   8          0          2          0
+  total                    16          1          3          0
+
+  my_ace_cand 16 - 1 ace   (20 engagements)
+[2026-11-22 06:37:23] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             1          2          7          0
+  swapped                   0          0         10          0
+  total                     1          2         17          0
+
+  my_ace_cand 1 - 2 policy_02_share   (20 engagements)
+[2026-11-22 06:37:54] GATEKEEPER: vs_champ=4-0(m:16) | vs_ace=16-1(m:3) | vs_p02=1-2(m:17)
+[2026-11-22 06:37:54] --- REJECTED: Champion kept intact ---
+[2026-11-22 06:37:54] === ROUND 12/16 [BOSS+SELFPLAY] | champ=v4 | lr=2e-05 | seed=112 ===
+[2026-11-22 06:37:54] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --steps 125000 --lr 2e-05 --val-every 25000 --val-per-opp 4 --seed 112 --tag _auto_r12 --expand-rand --opponents players/policy_02_share players/my_ace_v1 players/my_ace_v4
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, boss_hunter, boss_rate, boss_jinker, policy_02_share, my_ace_v1, my_ace_v4] ===
+=== seed 112 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps | 11/32 ( 34.4%) | ace:3/4 lead:0/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:3/4 policy_02_share:1/4 my_ace_v1:1/4 my_ace_v4:0/4 | 2.9m *BEST*
+     50,000 steps | 13/32 ( 40.6%) | ace:3/4 lead:1/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:1/4 my_ace_v4:0/4 | 5.8m *BEST*
+     75,000 steps | 16/32 ( 50.0%) | ace:4/4 lead:3/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v4:1/4 | 8.7m *BEST*
+    100,000 steps | 15/32 ( 46.9%) | ace:3/4 lead:3/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v4:0/4 | 11.6m
+    125,000 steps | 10/32 ( 31.2%) | ace:1/4 lead:2/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:3/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v4:1/4 | 14.8m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s112_auto_r12\policy_net.zip (overall 50.0%, min 0.0%)
+[2026-11-22 06:52:45] --- Gatekeeper Evaluation for candidate -> v5 ---
+[2026-11-22 06:52:45] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             2          3          5          0
+  swapped                   1          6          3          0
+  total                     3          9          8          0
+
+  my_ace_cand 3 - 9 my_ace   (20 engagements)
+[2026-11-22 06:53:30] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             8          1          1          0
+  swapped                   8          1          1          0
+  total                    16          2          2          0
+
+  my_ace_cand 16 - 2 ace   (20 engagements)
+[2026-11-22 06:54:16] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             0          8          2          0
+  swapped                   1          8          1          0
+  total                     1         16          3          0
+
+  my_ace_cand 1 - 16 policy_02_share   (20 engagements)
+[2026-11-22 06:54:49] GATEKEEPER: vs_champ=3-9(m:8) | vs_ace=16-2(m:2) | vs_p02=1-16(m:3)
+[2026-11-22 06:54:49] --- REJECTED: Champion kept intact ---
+[2026-11-22 06:54:49] === ROUND 13/16 [OFFICIAL+SELFPLAY] | champ=v4 | lr=2e-05 | seed=113 ===
+[2026-11-22 06:54:49] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --no-default-pool --opponents ace lead players/policy_01_share players/policy_02_share players/my_ace_v1 players/my_ace_v3 players/my_ace_v4 --steps 125000 --lr 2e-05 --val-every 25000 --val-per-opp 4 --seed 113 --tag _auto_r13 --expand-rand
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, policy_01_share, policy_02_share, my_ace_v1, my_ace_v3, my_ace_v4] ===
+=== seed 113 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps |  7/28 ( 25.0%) | ace:2/4 lead:0/4 policy_01_share:3/4 policy_02_share:2/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:0/4 | 2.8m *BEST*
+     50,000 steps | 10/28 ( 35.7%) | ace:4/4 lead:1/4 policy_01_share:4/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:0/4 | 5.5m *BEST*
+     75,000 steps | 12/28 ( 42.9%) | ace:4/4 lead:3/4 policy_01_share:4/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:0/4 | 8.2m *BEST*
+    100,000 steps | 10/28 ( 35.7%) | ace:2/4 lead:4/4 policy_01_share:3/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:1/4 | 10.8m
+    125,000 steps | 10/28 ( 35.7%) | ace:2/4 lead:3/4 policy_01_share:4/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v3:0/4 my_ace_v4:0/4 | 13.3m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s113_auto_r13\policy_net.zip (overall 42.9%, min 0.0%)
+[2026-11-22 07:08:12] --- Gatekeeper Evaluation for candidate -> v5 ---
+[2026-11-22 07:08:12] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             0          0         10          0
+  swapped                   2          0          8          0
+  total                     2          0         18          0
+
+  my_ace_cand 2 - 0 my_ace   (20 engagements)
+[2026-11-22 07:08:50] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             6          0          4          0
+  swapped                   9          0          1          0
+  total                    15          0          5          0
+
+  my_ace_cand 15 - 0 ace   (20 engagements)
+[2026-11-22 07:09:22] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             2          0          8          0
+  swapped                   3          0          7          0
+  total                     5          0         15          0
+
+  my_ace_cand 5 - 0 policy_02_share   (20 engagements)
+[2026-11-22 07:09:55] GATEKEEPER: vs_champ=2-0(m:18) | vs_ace=15-0(m:5) | vs_p02=5-0(m:15)
+[2026-11-22 07:09:55] *** PROMOTED -> players/my_ace_v5 & updated players/my_ace/policy_net.zip ***
+[2026-11-22 07:09:55] === ROUND 14/16 [BOSS+SELFPLAY] | champ=v5 | lr=2e-05 | seed=114 ===
+[2026-11-22 07:09:55] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --steps 125000 --lr 2e-05 --val-every 25000 --val-per-opp 4 --seed 114 --tag _auto_r14 --expand-rand --opponents players/policy_02_share players/my_ace_v1 players/my_ace_v5
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, boss_hunter, boss_rate, boss_jinker, policy_02_share, my_ace_v1, my_ace_v5] ===
+=== seed 114 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps | 14/32 ( 43.8%) | ace:2/4 lead:3/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v5:0/4 | 2.7m *BEST*
+     50,000 steps | 11/32 ( 34.4%) | ace:2/4 lead:2/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v5:0/4 | 5.3m
+     75,000 steps | 13/32 ( 40.6%) | ace:4/4 lead:2/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v5:0/4 | 8.0m
+    100,000 steps | 10/32 ( 31.2%) | ace:0/4 lead:3/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v5:0/4 | 10.6m
+    125,000 steps | 11/32 ( 34.4%) | ace:0/4 lead:3/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v5:0/4 | 13.2m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s114_auto_r14\policy_net.zip (overall 43.8%, min 0.0%)
+[2026-11-22 07:23:13] --- Gatekeeper Evaluation for candidate -> v6 ---
+[2026-11-22 07:23:13] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             0          0         10          0
+  swapped                   1          0          9          0
+  total                     1          0         19          0
+
+  my_ace_cand 1 - 0 my_ace   (20 engagements)
+[2026-11-22 07:23:53] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             2          8          0          0
+  swapped                   6          3          1          0
+  total                     8         11          1          0
+
+  my_ace_cand 8 - 11 ace   (20 engagements)
+[2026-11-22 07:24:17] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             1          5          4          0
+  swapped                   2          6          2          0
+  total                     3         11          6          0
+
+  my_ace_cand 3 - 11 policy_02_share   (20 engagements)
+[2026-11-22 07:24:46] GATEKEEPER: vs_champ=1-0(m:19) | vs_ace=8-11(m:1) | vs_p02=3-11(m:6)
+[2026-11-22 07:24:46] --- REJECTED: Champion kept intact ---
+[2026-11-22 07:24:46] === ROUND 15/16 [OFFICIAL+SELFPLAY] | champ=v5 | lr=2e-05 | seed=115 ===
+[2026-11-22 07:24:46] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --no-default-pool --opponents ace lead players/policy_01_share players/policy_02_share players/my_ace_v1 players/my_ace_v4 players/my_ace_v5 --steps 125000 --lr 2e-05 --val-every 25000 --val-per-opp 4 --seed 115 --tag _auto_r15 --expand-rand
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, policy_01_share, policy_02_share, my_ace_v1, my_ace_v4, my_ace_v5] ===
+=== seed 115 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps |  6/28 ( 21.4%) | ace:1/4 lead:2/4 policy_01_share:3/4 policy_02_share:0/4 my_ace_v1:0/4 my_ace_v4:0/4 my_ace_v5:0/4 | 2.7m *BEST*
+     50,000 steps | 11/28 ( 39.3%) | ace:3/4 lead:2/4 policy_01_share:3/4 policy_02_share:3/4 my_ace_v1:0/4 my_ace_v4:0/4 my_ace_v5:0/4 | 5.2m *BEST*
+     75,000 steps | 10/28 ( 35.7%) | ace:2/4 lead:2/4 policy_01_share:3/4 policy_02_share:2/4 my_ace_v1:0/4 my_ace_v4:1/4 my_ace_v5:0/4 | 7.9m
+    100,000 steps | 13/28 ( 46.4%) | ace:3/4 lead:2/4 policy_01_share:4/4 policy_02_share:2/4 my_ace_v1:0/4 my_ace_v4:2/4 my_ace_v5:0/4 | 10.4m *BEST*
+    125,000 steps |  6/28 ( 21.4%) | ace:1/4 lead:1/4 policy_01_share:3/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v4:0/4 my_ace_v5:0/4 | 13.0m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s115_auto_r15\policy_net.zip (overall 46.4%, min 0.0%)
+[2026-11-22 07:37:48] --- Gatekeeper Evaluation for candidate -> v6 ---
+[2026-11-22 07:37:48] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             0          1          9          0
+  swapped                   0          1          9          0
+  total                     0          2         18          0
+
+  my_ace_cand 0 - 2 my_ace   (20 engagements)
+[2026-11-22 07:38:22] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             6          1          3          0
+  swapped                   8          0          2          0
+  total                    14          1          5          0
+
+  my_ace_cand 14 - 1 ace   (20 engagements)
+[2026-11-22 07:38:52] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             3          3          4          0
+  swapped                   3          1          6          0
+  total                     6          4         10          0
+
+  my_ace_cand 6 - 4 policy_02_share   (20 engagements)
+[2026-11-22 07:39:22] GATEKEEPER: vs_champ=0-2(m:18) | vs_ace=14-1(m:5) | vs_p02=6-4(m:10)
+[2026-11-22 07:39:22] --- REJECTED: Champion kept intact ---
+[2026-11-22 07:39:22] === ROUND 16/16 [BOSS+SELFPLAY] | champ=v5 | lr=2e-05 | seed=116 ===
+[2026-11-22 07:39:22] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe league_train.py --design players/my_ace --resume C:\Users\USER\aircombat-rl\templates\project_wvr\players\my_ace\policy_net.zip --steps 125000 --lr 2e-05 --val-every 25000 --val-per-opp 4 --seed 116 --tag _auto_r16 --expand-rand --opponents players/policy_02_share players/my_ace_v1 players/my_ace_v5
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+=== LEAGUE: my_ace vs [ace, lead, boss_hunter, boss_rate, boss_jinker, policy_02_share, my_ace_v1, my_ace_v5] ===
+=== seed 116 / Residual-SAC 34->[256, 256]->2 / 125,000 steps / cpu ===
+     25,000 steps |  8/32 ( 25.0%) | ace:2/4 lead:1/4 boss_hunter:0/4 boss_rate:0/4 boss_jinker:4/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v5:0/4 | 2.7m *BEST*
+     50,000 steps | 16/32 ( 50.0%) | ace:2/4 lead:2/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:4/4 my_ace_v1:0/4 my_ace_v5:0/4 | 5.6m *BEST*
+     75,000 steps | 13/32 ( 40.6%) | ace:4/4 lead:0/4 boss_hunter:0/4 boss_rate:4/4 boss_jinker:4/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v5:0/4 | 8.2m
+    100,000 steps | 12/32 ( 37.5%) | ace:2/4 lead:2/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:1/4 my_ace_v1:0/4 my_ace_v5:0/4 | 11.0m
+    125,000 steps | 15/32 ( 46.9%) | ace:3/4 lead:3/4 boss_hunter:0/4 boss_rate:3/4 boss_jinker:4/4 policy_02_share:1/4 my_ace_v1:1/4 my_ace_v5:0/4 | 13.7m
+
+Saved best -> C:\Users\USER\aircombat-rl\templates\project_wvr\results\my_ace\s116_auto_r16\policy_net.zip (overall 50.0%, min 0.0%)
+[2026-11-22 07:53:07] --- Gatekeeper Evaluation for candidate -> v6 ---
+[2026-11-22 07:53:07] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/my_ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  my_ace                       Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             0          5          5          0
+  swapped                   0          1          9          0
+  total                     0          6         14          0
+
+  my_ace_cand 0 - 6 my_ace   (20 engagements)
+[2026-11-22 07:53:48] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue ace
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             6          2          2          0
+  swapped                   7          2          1          0
+  total                    13          4          3          0
+
+  my_ace_cand 13 - 4 ace   (20 engagements)
+[2026-11-22 07:54:30] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace_cand --blue players/policy_02_share
+  red   my_ace_cand                  Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             8          1          1          0
+  swapped                   6          3          0          1
+  total                    14          4          1          1
+
+  my_ace_cand 14 - 4 policy_02_share   (20 engagements)
+[2026-11-22 07:55:24] GATEKEEPER: vs_champ=0-6(m:14) | vs_ace=13-4(m:3) | vs_p02=14-4(m:1)
+[2026-11-22 07:55:24] --- REJECTED: Champion kept intact ---
+[2026-11-22 07:55:24] ============================================================
+[2026-11-22 07:55:24] OVERNIGHT COMPLETE | Final Champion: v5 (promoted 4 times)
+[2026-11-22 07:55:24] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace --blue players/my_ace_v1
+  red   my_ace                       Residual-SAC 34->[256, 256]->2
+  blue  my_ace_v1                    Residual-SAC 34->[256, 256]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             1          0          9          0
+  swapped                   2          0          8          0
+  total                     3          0         17          0
+
+  my_ace 3 - 0 my_ace_v1   (20 engagements)
+[2026-11-22 07:56:01] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace --blue ace
+  red   my_ace                       Residual-SAC 34->[256, 256]->2
+  blue  ace                          scripted `ace`
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             6          0          4          0
+  swapped                   9          0          1          0
+  total                    15          0          5          0
+
+  my_ace 15 - 0 ace   (20 engagements)
+[2026-11-22 07:56:34] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace --blue players/policy_01_share
+  red   my_ace                       Residual-SAC 34->[256, 256]->2
+  blue  policy_01_share              shared 17->[128, 128]->9
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured            10          0          0          0
+  swapped                  10          0          0          0
+  total                    20          0          0          0
+
+  my_ace 20 - 0 policy_01_share   (20 engagements)
+[2026-11-22 07:57:19] CMD: C:\Users\USER\miniconda3\envs\aircombat\python.exe match.py --red players/my_ace --blue players/policy_02_share
+  red   my_ace                       Residual-SAC 34->[256, 256]->2
+  blue  policy_02_share              shared 17->[128, 128]->2
+
+
+     JSBSim Flight Dynamics Model v1.3.0 [GitHub build 1742/commit 01ea7816288dce9e9f6a1a6dc048014bc65d699e] Apr  9 2026 10:02:36
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+
+  starts             red wins  blue wins     mutual    timeout
+  as configured             2          0          8          0
+  swapped                   3          0          7          0
+  total                     5          0         15          0
+
+  my_ace 5 - 0 policy_02_share   (20 engagements)
+[2026-11-22 07:57:50] MORNING REPORT (v5): vs_v1=3-0(m:17) | vs_ace=15-0(m:5) | vs_p01=20-0(m:0) | vs_p02=5-0(m:15)
+[2026-11-22 07:57:50] ============================================================
