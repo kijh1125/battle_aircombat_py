@@ -1,5 +1,10 @@
 # WVR Air Combat RL Agent (`my_ace`)
 
+| 2D Simulation (`match.py --watch`) | 3D Replay (Tacview) |
+| :---: | :---: |
+| <img src="2D_이미지_주소" width="420" /> | <img src="녹음 2026-12-21 192555" width="420" /> |
+
+
 JSBSim 기반 WVR(Within Visual Range) 공중전 강화학습 시뮬레이션 환경(`aircombat-rl`)에서 개발한 **Adaptive-MoE 하이브리드 전투기 에이전트** 프로젝트입니다.
 
 > 본 저장소는 강의 제공 기반 환경(`aircombat-rl`) 위에서 직접 설계·구현한 최종 에이전트(`my_ace`)와 학습·검증 파이프라인을 정리한 포트폴리오용 레포지토리입니다.
