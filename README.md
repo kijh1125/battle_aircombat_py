@@ -1,10 +1,8 @@
-<img width="512" height="236" alt="demo_3d" src="https://github.com/user-attachments/assets/33efa11b-3f71-472d-9b9f-05124d410bfa" />
-<img width="480" height="416" alt="demo_2d" src="https://github.com/user-attachments/assets/42fb2e69-57b9-4b98-9a3f-b7cabbb826ef" />
 # WVR Air Combat RL Agent (`my_ace`)
 
 | 2D Simulation (`match.py --watch`) | 3D Replay (Tacview) |
 | :---: | :---: |
-| <img src="assets/demo_2d.gif" width="380" /> | <img src="assets/demo_3d.gif" width="440" /> |
+| <img src="<img width="480" height="416" alt="demo_2d" src="https://github.com/user-attachments/assets/42fb2e69-57b9-4b98-9a3f-b7cabbb826ef" />" width="380" /> | <img src="<img width="512" height="236" alt="demo_3d" src="https://github.com/user-attachments/assets/33efa11b-3f71-472d-9b9f-05124d410bfa" />" width="440" /> |
 
 JSBSim 기반 WVR(Within Visual Range) 공중전 강화학습 시뮬레이션 환경(`aircombat-rl`)에서 개발한 **Adaptive-MoE 하이브리드 전투기 에이전트** 프로젝트입니다.
 
