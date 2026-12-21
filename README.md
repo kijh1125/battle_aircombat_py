@@ -2,7 +2,8 @@
 
 | 2D Simulation (`match.py --watch`) | 3D Replay (Tacview) |
 | :---: | :---: |
-| <img src="여기에_2D_순수_https_주소만_붙여넣기" height="240" /> | <img src="여기에_3D_순수_https_주소만_붙여넣기" height="240" /> |
+| <img src="<img width="480" height="416" alt="demo_2d" src="https://github.com/user-attachments/assets/aec4d721-8b54-4fdb-bd5b-e4004b804e0d" />
+" height="240" /> | <img src="여기에_3D_순수_https_주소만_붙여넣기" height="240" /> |
 
 JSBSim 기반 WVR(Within Visual Range) 공중전 강화학습 시뮬레이션 환경(`aircombat-rl`)에서 개발한 **Adaptive-MoE 하이브리드 전투기 에이전트** 프로젝트입니다.
 
