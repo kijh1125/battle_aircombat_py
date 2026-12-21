@@ -35,3 +35,7 @@ runs/
 # one, rather than one central graveyard -- superseded results stay next to the
 # code that produced them, which is where anyone looking for them will be.
 archived/
+
+# Intermediate versions & logs
+templates/project_wvr/overnight_log.txt
+templates/project_wvr/players/my_ace_*/

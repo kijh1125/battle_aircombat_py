@@ -1,50 +1,32 @@
-# aircombat-rl
+# WVR Air Combat RL Agent (`my_ace`)
 
-Air combat environments on a JSBSim F-16.
+JSBSim 기반 WVR(Within Visual Range) 공중전 강화학습 시뮬레이션 환경(`aircombat-rl`)에서 개발한 **Adaptive-MoE 하이브리드 전투기 에이전트** 프로젝트입니다.
 
-## Setup
+> 본 저장소는 강의 제공 기반 환경(`aircombat-rl`) 위에서 직접 설계·구현한 최종 에이전트(`my_ace`)와 학습·검증 파이프라인을 정리한 포트폴리오용 레포지토리입니다.
 
+## My Implementation (주요 구현 파일)
 
-```bash
-conda create -n aircombat python=3.10 # Python 3.10
-conda activate aircombat
+- `templates/project_wvr/players/my_ace/policy.py` : Adaptive-MoE (`[256, 256]`) 기반 최종 정책 추론 로직
+- `templates/project_wvr/players/my_ace/wrappers.py` : 관측·행동 래퍼 및 비행 안정화 방어 로직 (`Anti-inversion`, `Spiral-arrest shield`)
+- `templates/project_wvr/league_train.py` / `auto_evolve.py` : 리그 기반 자가 대결 및 진화형 학습 파이프라인
+- `templates/project_wvr/distill_dreamteam.py` / `distill_v9_gen2.py` : 정책 증류(Distillation) 스크립트
+- `templates/project_wvr/eval_virtual_16.py` / `stress_test_240.py` : 다중 상대 및 대규모 시드 스트레스 테스트 스크립트
 
-pip install -r requirements.txt      # dependencies
-pip install -e .                     # the package itself
-```
+## Key Engineering Highlights
 
-Check it:
+1. **Adaptive-MoE 하이브리드 정책 구조**
+   - `[256, 256]` 규모의 네트워크를 기반으로 교전 국면에 따라 전문화된 정책을 조합하도록 설계.
+2. **비정상 기동 방어 로직 (Zero-DQ Safety Shield)**
+   - 급격한 기동 중 발생하는 배면 비행 및 나선형 추락으로 인한 실격(DQ)을 방지하기 위해 `Anti-inversion` 및 `Spiral-arrest` 방어 래퍼를 설계·적용.
+   - 전체 대규모 검증 시드에서 **DQ 0건** 달성.
+3. **대규모 시드 기반 정량 검증**
+   - 단일 상대 과적합을 막기 위해 Virtual-16 평가와 고정 시드 240경기 스트레스 테스트로 일반화 성능을 검증.
 
-```bash
-python -m aircombat_gym.wvr.play --env circular      # fly one yourself
-```
+## Quantitative Evaluation Results (Final `my_ace` / v10.2)
 
-From Python:
-
-```python
-import gymnasium as gym
-import aircombat_gym.wvr.envs          # registers the ids
-
-env = gym.make("AirCombat/Circular-v0")
-```
-
-## Environments
-
-| | |
-|---|---|
-| <b><code>AirCombat/Circular-v0</code></b><br>A target holding a steady turn.  It never aims and never reacts to you.<br><a href="templates/project_01_circular">templates/project_01_circular</a> | <img src="templates/project_01_circular/demo.gif" width="320"> |
-| <b><code>AirCombat/Evader-v0</code></b><br>A target that breaks away when you close.<br><a href="templates/project_02_evader">templates/project_02_evader</a> | <img src="templates/project_02_evader/demo.gif" width="320"> |
-| <b><code>AirCombat/AdvantagedFight-v0</code></b><br>Both aircraft armed.  You start roughly pointing at the opponent; it starts pointing anywhere.<br><a href="templates/project_03_advantaged">templates/project_03_advantaged</a> | <img src="templates/project_03_advantaged/demo.gif" width="320"> |
-| <b><code>AirCombat/FairFight-v0</code></b><br>Both aircraft armed, well apart and pointing straight at each other.<br><a href="templates/project_04_fair">templates/project_04_fair</a> | <img src="templates/project_04_fair/demo.gif" width="320"> |
-
-Full specs, the observation and action spaces, and how to fly one yourself:
-[aircombat_gym/wvr/README.md](aircombat_gym/wvr/README.md).
-
-## What is in here
-
-```
-aircombat_gym/   the environments.  The only thing that gets installed
-templates/       one folder per environment: what to hand in, and how to score it
-tools/           grade and watch, shared by all of them
-```
-
+| 평가 항목 | 경기 수 | 전적 (W - L - M - T) | 실격 (DQ) |
+| :--- | :---: | :---: | :---: |
+| `circler` 검증 | 40 | **40W - 0L** | **0** |
+| Virtual-16 평가 | 100 | **61W - 4L - 34M - 1T** | **0** |
+| 240-Game Stress Test (Seed `770000`) | 240 | **181W - 1L - 54M - 4T** | **0** |
+| 240-Game Stress Test (Seed `650000`) | 240 | **190W - 4L - 42M - 4T** | **0** |
