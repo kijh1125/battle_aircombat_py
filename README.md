@@ -1,21 +1,8 @@
-cd C:\Users\USER
-if (Test-Path battle_aircombat_edit) { Remove-Item -Recurse -Force battle_aircombat_edit }
-git clone https://github.com/kijh1125/battle_aircombat_py.git battle_aircombat_edit
-cd battle_aircombat_edit
-
-$utf8 = New-Object System.Text.UTF8Encoding $false
-$raw = [System.IO.File]::ReadAllText("$PWD\README.md", $utf8)
-$urls = @([regex]::Matches($raw, 'https://(?:github\.com/user-attachments/assets/|user-images\.githubusercontent\.com/)[a-zA-Z0-9\-_/.]+') | ForEach-Object { $_.Value })
-
-if ($urls.Count -lt 2) {
-    Write-Host "영상 URL 2개를 찾지 못했습니다. (감지된 개수: $($urls.Count))" -ForegroundColor Red
-} else {
-    $readme = @'
 # WVR Air Combat RL Agent (`my_ace`)
 
 | 2D Simulation (`match.py --watch`) | 3D Replay (Tacview) |
 | :---: | :---: |
-| <img src="__URL_2D__" height="240" /> | <img src="__URL_3D__" height="240" /> |
+| <img src="여기에_2D_순수_https_주소만_붙여넣기" height="240" /> | <img src="여기에_3D_순수_https_주소만_붙여넣기" height="240" /> |
 
 JSBSim 기반 WVR(Within Visual Range) 공중전 강화학습 시뮬레이션 환경(`aircombat-rl`)에서 개발한 **Adaptive-MoE 하이브리드 전투기 에이전트** 프로젝트입니다.
 
@@ -47,12 +34,3 @@ JSBSim 기반 WVR(Within Visual Range) 공중전 강화학습 시뮬레이션 �
 | Virtual-16 평가 | 100 | **61W - 4L - 34M - 1T** | **0** |
 | 240-Game Stress Test (Seed `770000`) | 240 | **181W - 1L - 54M - 4T** | **0** |
 | 240-Game Stress Test (Seed `650000`) | 240 | **190W - 4L - 42M - 4T** | **0** |
-'@
-    $readme = $readme.Replace('__URL_2D__', $urls[0]).Replace('__URL_3D__', $urls[1])
-    [System.IO.File]::WriteAllText("$PWD\README.md", $readme, $utf8)
-    git add README.md
-    git commit -m "Fix README simulation GIF tags and match heights"
-    git push
-}
-cd C:\Users\USER
-Remove-Item -Recurse -Force battle_aircombat_edit
