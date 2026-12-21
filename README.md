@@ -1,3 +1,5 @@
+<img width="512" height="236" alt="demo_3d" src="https://github.com/user-attachments/assets/33efa11b-3f71-472d-9b9f-05124d410bfa" />
+<img width="480" height="416" alt="demo_2d" src="https://github.com/user-attachments/assets/42fb2e69-57b9-4b98-9a3f-b7cabbb826ef" />
 # WVR Air Combat RL Agent (`my_ace`)
 
 | 2D Simulation (`match.py --watch`) | 3D Replay (Tacview) |
